@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: tcc
+      POSTGRES_PASSWORD: tccpass
+      POSTGRES_DB: tccdb
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+  backend:
+    build: .
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/tccdb
+      SPRING_DATASOURCE_USERNAME: tcc
+      SPRING_DATASOURCE_PASSWORD: tccpass
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+volumes:
+  db-data:
